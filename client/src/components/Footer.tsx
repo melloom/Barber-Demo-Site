@@ -1,24 +1,25 @@
 import { Scissors } from "lucide-react";
 import { SiInstagram, SiFacebook, SiX } from "react-icons/si";
+import { Link } from "wouter";
 
 const footerLinks = {
   services: [
-    { name: "Haircuts", href: "#services" },
-    { name: "Beard Grooming", href: "#services" },
-    { name: "Hot Towel Shave", href: "#services" },
-    { name: "Hair Styling", href: "#services" },
+    { name: "Haircuts", href: "#services", isAnchor: true },
+    { name: "Beard Grooming", href: "#services", isAnchor: true },
+    { name: "Hot Towel Shave", href: "#services", isAnchor: true },
+    { name: "Hair Styling", href: "#services", isAnchor: true },
   ],
   company: [
-    { name: "About Us", href: "#team" },
-    { name: "Our Team", href: "#team" },
-    { name: "Gallery", href: "#gallery" },
-    { name: "Contact", href: "#contact" },
+    { name: "About Us", href: "/about", isAnchor: false },
+    { name: "Our Team", href: "#team", isAnchor: true },
+    { name: "Gallery", href: "#gallery", isAnchor: true },
+    { name: "Contact", href: "#contact", isAnchor: true },
   ],
   support: [
-    { name: "Book Appointment", href: "#booking" },
-    { name: "FAQ", href: "#" },
-    { name: "Gift Cards", href: "#" },
-    { name: "Cancellation Policy", href: "#" },
+    { name: "Book Appointment", href: "#booking", isAnchor: true },
+    { name: "FAQ", href: "/faq", isAnchor: false },
+    { name: "Gift Cards", href: "/gift-cards", isAnchor: false },
+    { name: "Cancellation Policy", href: "/cancellation", isAnchor: false },
   ],
 };
 
@@ -84,13 +85,23 @@ export function Footer() {
             <ul className="space-y-3">
               {footerLinks.services.map((link) => (
                 <li key={link.name}>
-                  <button
-                    onClick={() => scrollToSection(link.href)}
-                    className="text-muted-foreground text-sm"
-                    data-testid={`link-footer-${link.name.toLowerCase().replace(/\s+/g, "-")}`}
-                  >
-                    {link.name}
-                  </button>
+                  {link.isAnchor ? (
+                    <button
+                      onClick={() => scrollToSection(link.href)}
+                      className="text-muted-foreground text-sm"
+                      data-testid={`link-footer-${link.name.toLowerCase().replace(/\s+/g, "-")}`}
+                    >
+                      {link.name}
+                    </button>
+                  ) : (
+                    <Link
+                      href={link.href}
+                      className="text-muted-foreground text-sm"
+                      data-testid={`link-footer-${link.name.toLowerCase().replace(/\s+/g, "-")}`}
+                    >
+                      {link.name}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>
@@ -103,13 +114,23 @@ export function Footer() {
             <ul className="space-y-3">
               {footerLinks.company.map((link) => (
                 <li key={link.name}>
-                  <button
-                    onClick={() => scrollToSection(link.href)}
-                    className="text-muted-foreground text-sm"
-                    data-testid={`link-footer-${link.name.toLowerCase().replace(/\s+/g, "-")}`}
-                  >
-                    {link.name}
-                  </button>
+                  {link.isAnchor ? (
+                    <button
+                      onClick={() => scrollToSection(link.href)}
+                      className="text-muted-foreground text-sm"
+                      data-testid={`link-footer-${link.name.toLowerCase().replace(/\s+/g, "-")}`}
+                    >
+                      {link.name}
+                    </button>
+                  ) : (
+                    <Link
+                      href={link.href}
+                      className="text-muted-foreground text-sm"
+                      data-testid={`link-footer-${link.name.toLowerCase().replace(/\s+/g, "-")}`}
+                    >
+                      {link.name}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>
@@ -122,13 +143,23 @@ export function Footer() {
             <ul className="space-y-3">
               {footerLinks.support.map((link) => (
                 <li key={link.name}>
-                  <button
-                    onClick={() => scrollToSection(link.href)}
-                    className="text-muted-foreground text-sm"
-                    data-testid={`link-footer-${link.name.toLowerCase().replace(/\s+/g, "-")}`}
-                  >
-                    {link.name}
-                  </button>
+                  {link.isAnchor ? (
+                    <button
+                      onClick={() => scrollToSection(link.href)}
+                      className="text-muted-foreground text-sm"
+                      data-testid={`link-footer-${link.name.toLowerCase().replace(/\s+/g, "-")}`}
+                    >
+                      {link.name}
+                    </button>
+                  ) : (
+                    <Link
+                      href={link.href}
+                      className="text-muted-foreground text-sm"
+                      data-testid={`link-footer-${link.name.toLowerCase().replace(/\s+/g, "-")}`}
+                    >
+                      {link.name}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>
@@ -140,12 +171,12 @@ export function Footer() {
             &copy; {new Date().getFullYear()} Blade & Crown. All rights reserved.
           </p>
           <div className="flex gap-6 text-sm text-muted-foreground">
-            <button data-testid="link-footer-privacy">
+            <Link href="/privacy" data-testid="link-footer-privacy">
               Privacy Policy
-            </button>
-            <button data-testid="link-footer-terms">
+            </Link>
+            <Link href="/terms" data-testid="link-footer-terms">
               Terms of Service
-            </button>
+            </Link>
           </div>
         </div>
       </div>
