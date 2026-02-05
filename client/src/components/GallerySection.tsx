@@ -1,9 +1,8 @@
 import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { motion, AnimatePresence } from "framer-motion";
-import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
-import { X } from "lucide-react";
 
 const galleryImages = [
   {
@@ -105,13 +104,6 @@ export function GallerySection() {
                     alt={selectedImage.alt}
                     className="w-full h-auto rounded-md"
                   />
-                  <button
-                    onClick={() => setSelectedImage(null)}
-                    className="absolute top-4 right-4 p-2 bg-background/80 rounded-full hover-elevate"
-                    data-testid="button-close-gallery-modal"
-                  >
-                    <X className="w-5 h-5" />
-                  </button>
                 </motion.div>
               )}
             </AnimatePresence>
