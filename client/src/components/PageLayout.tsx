@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Scissors, ArrowLeft } from "lucide-react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
@@ -8,6 +9,10 @@ interface PageLayoutProps {
 }
 
 export function PageLayout({ title, children }: PageLayoutProps) {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   return (
     <div className="min-h-screen bg-background">
       <header className="bg-card border-b border-border">
