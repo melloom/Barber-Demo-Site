@@ -1,6 +1,15 @@
+import { useState } from "react";
 import { Scissors } from "lucide-react";
 import { SiInstagram, SiFacebook, SiX } from "react-icons/si";
 import { Link } from "wouter";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
 
 const footerLinks = {
   services: [
@@ -30,6 +39,8 @@ const socialLinks = [
 ];
 
 export function Footer() {
+  const [showDemoModal, setShowDemoModal] = useState(false);
+
   const scrollToSection = (href: string) => {
     if (href === "#") return;
     const element = document.querySelector(href);
@@ -40,6 +51,21 @@ export function Footer() {
 
   return (
     <footer className="bg-card border-t border-border safe-bottom safe-x">
+      <Dialog open={showDemoModal} onOpenChange={setShowDemoModal}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle className="text-center">Demo Website</DialogTitle>
+            <DialogDescription className="text-center pt-2">
+              This is a demo website. Social media links are not connected to real accounts.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="flex justify-center pt-4">
+            <Button onClick={() => setShowDemoModal(false)} data-testid="button-demo-modal-close">
+              Got it
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
       <div className="container mx-auto px-4 py-16">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12">
           <div className="col-span-2 md:col-span-1">
@@ -65,15 +91,15 @@ export function Footer() {
             </p>
             <div className="flex gap-3">
               {socialLinks.map((social, idx) => (
-                <a
+                <button
                   key={idx}
-                  href={social.href}
+                  onClick={() => setShowDemoModal(true)}
                   className="w-9 h-9 bg-muted rounded-md flex items-center justify-center hover-elevate"
                   aria-label={social.label}
                   data-testid={`link-footer-social-${social.label.toLowerCase()}`}
                 >
                   <social.icon className="w-4 h-4" />
-                </a>
+                </button>
               ))}
             </div>
           </div>

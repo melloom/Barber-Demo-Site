@@ -1,8 +1,16 @@
+import { useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { motion } from "framer-motion";
 import {
   MapPin,
@@ -68,6 +76,8 @@ const socialLinks = [
 ];
 
 export function ContactSection({ onSubmit, isSubmitting }: ContactSectionProps) {
+  const [showDemoModal, setShowDemoModal] = useState(false);
+
   const form = useForm<z.infer<typeof contactFormSchema>>({
     resolver: zodResolver(contactFormSchema),
     defaultValues: {
@@ -153,18 +163,34 @@ export function ContactSection({ onSubmit, isSubmitting }: ContactSectionProps) 
               <h4 className="font-semibold mb-4">Follow Us</h4>
               <div className="flex gap-3">
                 {socialLinks.map((social, idx) => (
-                  <a
+                  <button
                     key={idx}
-                    href={social.href}
+                    onClick={() => setShowDemoModal(true)}
                     className="w-10 h-10 bg-card border border-border rounded-md flex items-center justify-center hover-elevate"
                     aria-label={social.label}
                     data-testid={`link-social-${social.label.toLowerCase()}`}
                   >
                     <social.icon className="w-5 h-5" />
-                  </a>
+                  </button>
                 ))}
               </div>
             </div>
+
+            <Dialog open={showDemoModal} onOpenChange={setShowDemoModal}>
+              <DialogContent className="sm:max-w-md">
+                <DialogHeader>
+                  <DialogTitle className="text-center">Demo Website</DialogTitle>
+                  <DialogDescription className="text-center pt-2">
+                    This is a demo website. Social media links are not connected to real accounts.
+                  </DialogDescription>
+                </DialogHeader>
+                <div className="flex justify-center pt-4">
+                  <Button onClick={() => setShowDemoModal(false)} data-testid="button-contact-demo-modal-close">
+                    Got it
+                  </Button>
+                </div>
+              </DialogContent>
+            </Dialog>
           </motion.div>
 
           <motion.div
